@@ -1,0 +1,7 @@
+BEGIN ISOLATION LEVEL = REPEATABLE READ // amount = amount of the money we would want to transfer
+SELECT balance from Accounts where id=FROM_ACCOUNT;
+SELECT balance from Accounts where id=TO_ACCOUNT;
+----Checks in the microservice after gatherring the data
+UPDATE accounts SET(balance = balance-amount) where id=FROM_ACCOUNT;
+UPDATE accounts SET(balance = balance+amount) where id=TO_ACCOUNT;
+COMMIT
